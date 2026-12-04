@@ -1,5 +1,5 @@
 import os,json,zlib,base64,urllib.request as u
-r=[i//4 for i in range(32)];f=[i%4*2+i//4&1 for i in range(32)];A=[chr(97+f[i])+str(r[i]+1)for i in range(32)]
+r=[i//4 for i in range(32)];f=[i%4*2+(i//4&1)for i in range(32)];A=[chr(97+f[i])+str(r[i]+1)for i in range(32)]
 OF=((3,4,-5,-4),(4,5,-4,-3))
 def v(b,s,p,ds,a,t):
  o=[]
@@ -45,12 +45,12 @@ def O(v,w,g):
  KC[0]-=g*len(t)
 def E(b,s):
  A=AC[(1-s)//2];B=AC[(1+s)//2];o=16384+32*KC[0];return sum(g*min(v,QC)**2*W2[l]for X,g in((A,1),(B,-1))for l in range(H)for v in[((X>>(16*l))&65535)-o]if v>0)*NU//DE
-class A(Exception):pass
+class X(Exception):pass
 N=[0];J=-10**9
 def D(m):return-sum(abs(g)for _,g in m[1])
 def Y(b,s,a,e,p):
  N[0]+=1
- if N[0]>20000:raise A()
+ if N[0]>20000:raise X()
  v=E(b,s)
  if v>=e:return e
  if v>a:a=v
@@ -64,7 +64,7 @@ def Y(b,s,a,e,p):
  return a
 def S(b,s,d,a,e,p):
  N[0]+=1
- if N[0]>20000:raise A()
+ if N[0]>20000:raise X()
  if d<=0:return Y(b,s,a,e,p)
  z=G(b,s)
  if not z:return -100000+p
@@ -90,7 +90,7 @@ def K(b,s):
     w=M(b,m);O(m,w,1);x=-S(b,-s,d-1,J,-a,1);O(m,w,-1);U(b,m,w)
     if x>B:B=x;m0=m
     if x>a:a=x
- except A:pass
+ except X:pass
  return m0
 W=os.environ.get('MAKEFUN_ENV_URL','')
 def P(p,o):
